@@ -35,6 +35,7 @@
                             </li>
                             <li>
                                 <form method="POST" action="/session">
+                                    <?= csrf_field() ?>
                                     <input type="hidden" name="_method" value="DELETE" />
                                     <button class="dropdown-item">Log Out</button>
                                 </form>

@@ -4,7 +4,7 @@
 <?php require('partials/banner.php') ?>
 <main>
     <div class="container py-3">
-        <p>Hello, <?= $_SESSION['user']['email'] ?? 'Guest' ?>. Welcome to the home page.</p>
+        <p>Hello, <?= e($_SESSION['user']['email'] ?? 'Guest') ?>. Welcome to the home page.</p>
     </div>
 </main>
 

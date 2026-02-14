@@ -11,6 +11,7 @@
             </div>
 
             <form action="/session" method="POST" class="needs-validation" novalidate>
+                <?= csrf_field() ?>
                 <div class="mb-3">
                     <label for="email" class="form-label">Email address</label>
                     <input id="email"
@@ -18,7 +19,7 @@
                         type="email"
                         class="form-control"
                         placeholder="Email address"
-                        value="<?= old('email') ?>"
+                        value="<?= e(old('email')) ?>"
                         required>
                     <div class="invalid-feedback">
                         Please enter a valid email address.

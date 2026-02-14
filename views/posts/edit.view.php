@@ -11,18 +11,19 @@
 
 
         <form method="POST" action="/post">
+            <?= csrf_field() ?>
             <input type="hidden" name="_method" value="PATCH">
-            <input type="hidden" name="id" value="<?= $post['id'] ?>">
+            <input type="hidden" name="id" value="<?= e($post['id']) ?>">
             <div class="row mb-3">
                 <label class="col-sm-3 col-form-label" for="title">Title:</label>
                 <div class="col-sm-6">
-                    <input type=" text" class="form-control"
-                        name=" title"
+                    <input type="text" class="form-control"
+                        name="title"
                         id="title"
-                        value="<?= $post['title'] ?? '' ?>">
+                        value="<?= e($post['title'] ?? '') ?>">
 
                     <?php if (isset($errors['title'])) : ?>
-                        <p class="text-danger text-center fs-6"><?= $errors['title'] ?></p>
+                        <p class="text-danger text-center fs-6"><?= e($errors['title']) ?></p>
                     <?php endif; ?>
                 </div>
 
@@ -31,10 +32,10 @@
             <div class="row mb-3">
                 <label class="col-sm-3 col-form-label" for="body">Body:</label>
                 <div class="col-sm-6">
-                    <textarea class="form-control" name="body" id="body"><?= $post['body'] ?? '' ?></textarea>
+                    <textarea class="form-control" name="body" id="body"><?= e($post['body'] ?? '') ?></textarea>
 
                     <?php if (isset($errors['body'])) : ?>
-                        <p class="text-danger text-center fs-6"><?= $errors['body'] ?></p>
+                        <p class="text-danger text-center fs-6"><?= e($errors['body']) ?></p>
                     <?php endif; ?>
                 </div>
             </div>
@@ -49,20 +50,19 @@
                 <div class="col-sm-3 d-grid">
                     <a class="btn btn-outline-primary" href="/posts" role="button">Cancel</a>
                 </div>
-                <div class="col-sm-3 d-grid">
-                    <button type="button" class="btn btn-danger delete-btn" onclick="deletePost()">Delete this post</button>
-
-
-                </div>
-
-
             </div>
         </form>
 
-        <form id="delete-form" class="d-none" method="POST" action="/post">
-            <input type="hidden" name="_method" value="DELETE">
-            <input type="hidden" name="id" value="<?= $post['id'] ?>">
-        </form>
+        <div class="row mb-3">
+            <div class="offset-sm-6 col-sm-3 d-grid">
+                <form method="POST" action="/post" onsubmit="return confirm('Are you sure you want to delete this post?');">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="_method" value="DELETE">
+                    <input type="hidden" name="id" value="<?= e($post['id']) ?>">
+                    <button type="submit" class="btn btn-danger">Delete this post</button>
+                </form>
+            </div>
+        </div>
 
     </div>
 
@@ -71,11 +71,3 @@
 
 
 <?php require base_path('views/partials/footer.php') ?>
-
-<script type="text/javascript">
-    function deletePost() {
-        if (confirm('Are you sure you want to delete this post?')) {
-            document.getElementById('delete-form').submit();
-        }
-    }
-</script>

@@ -10,6 +10,7 @@
             </div>
 
             <form class="needs-validation" action="/register" method="POST" novalidate>
+                <?= csrf_field() ?>
                 <div class="mb-3">
                     <label for="email" class="form-label">Email address</label>
                     <input id="email" name="email" type="email" autocomplete="email" required

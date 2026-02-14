@@ -6,7 +6,7 @@ use Core\Database;
 
 $db = App::resolve(Database::class);
 $errors = [];
-$currentUserId = $_SESSION['user']['id'];
+$currentUserId = require_auth()['id'];
 
 if (! Validator::string($_POST['title'], 1, 100)) {
     $errors['title'] = 'A body of no more than 100 characters is required.';

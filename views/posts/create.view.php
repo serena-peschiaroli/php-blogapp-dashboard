@@ -7,20 +7,21 @@
 
 
     <div class="container my-5">
-        <a href="posts/index" class="btn btn-success mt-3 mb-5">Back</a>
+        <a href="/posts" class="btn btn-success mt-3 mb-5">Back</a>
 
 
         <form method="POST" action="/posts">
+            <?= csrf_field() ?>
             <div class="row mb-3">
                 <label class="col-sm-3 col-form-label" for="title">Title:</label>
                 <div class="col-sm-6">
-                    <input type=" text" class="form-control"
-                        name=" title"
+                    <input type="text" class="form-control"
+                        name="title"
                         id="title"
-                        placeholder="Title of your post...">
-                    <?= $_POST['title'] ?? '' ?></input>
+                        placeholder="Title of your post..."
+                        value="<?= e($_POST['title'] ?? '') ?>">
                     <?php if (isset($errors['title'])) : ?>
-                        <p class="text-danger text-center fs-6"><?= $errors['body'] ?></p>
+                        <p class="text-danger text-center fs-6"><?= e($errors['title']) ?></p>
                     <?php endif; ?>
                 </div>
 
@@ -29,10 +30,10 @@
             <div class="row mb-3">
                 <label class="col-sm-3 col-form-label" for="body">Body:</label>
                 <div class="col-sm-6">
-                    <textarea class="form-control" name="body" id="body" rows="12"><?= $_POST['body'] ?? '' ?></textarea>
+                    <textarea class="form-control" name="body" id="body" rows="12"><?= e($_POST['body'] ?? '') ?></textarea>
 
                     <?php if (isset($errors['body'])) : ?>
-                        <p class="text-danger text-center fs-6"><?= $errors['body'] ?></p>
+                        <p class="text-danger text-center fs-6"><?= e($errors['body']) ?></p>
                     <?php endif; ?>
                 </div>
             </div>

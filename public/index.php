@@ -26,6 +26,11 @@ require BASE_PATH . 'routes.php';
 
 $uri = parse_url($_SERVER['REQUEST_URI'])['path'];
 $method = $_POST['_method']?? $_SERVER['REQUEST_METHOD'];
+$method = strtoupper($method);
+
+if (in_array($method, ['POST', 'PUT', 'PATCH', 'DELETE'], true)) {
+    verify_csrf();
+}
 
 try{
     $router->route($uri, $method);

@@ -7,11 +7,12 @@ use Core\Session;
 
 $db = App::resolve(Database::class);
 
-$currentUserId = Session::get('user')['id'];
+$currentUserId = require_auth()['id'];
+$postId = require_valid_post_id($_POST['id'] ?? null);
 
 // find the corresponding note
 $post = $db->query('select * from posts where id = :id', [
-    'id' => $_POST['id']
+    'id' => $postId
 ])->findOrFail();
 
 // authorize that the current user can edit the note
@@ -21,7 +22,7 @@ authorize($post['author_id'] === $currentUserId);
 $errors = [];
 
 if (! Validator::string($_POST['title'], 1, 100)) {
-    $errors['body'] = 'A title of no more than 100 characters is required.';
+    $errors['title'] = 'A title of no more than 100 characters is required.';
 }
 
 if (! Validator::string($_POST['body'], 1, 1000)) {
@@ -30,7 +31,7 @@ if (! Validator::string($_POST['body'], 1, 1000)) {
 
 // if no validation errors, update the record in the notes database table.
 if (count($errors)) {
-    return view('notes/edit.view.php', [
+    return view('posts/edit.view.php', [
         'heading' => 'Edit Post',
         'errors' => $errors,
         'post' => $post
@@ -38,7 +39,7 @@ if (count($errors)) {
 }
 
 $db->query('update posts set title = :title, body = :body where id = :id', [
-    'id' => $_POST['id'],
+    'id' => $postId,
     'title' => $_POST['title'],
     'body' => $_POST['body']
 ]);
